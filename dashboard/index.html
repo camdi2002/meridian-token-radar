@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meridian Radar — Pre-Token Protocol Implied FDV & Farming Terminal</title>
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+  <header class="terminal-header">
+    <div class="brand-left">
+      <div class="radar-glyph">MR</div>
+      <div>
+        <h1>Meridian Token Launch Radar <span class="model-tag">PEER-CALIBRATED v2</span></h1>
+        <p id="headerMeta" class="sub-meta">DefiLlama Sealed Snapshot · Sector-Median MCap/TVL Valuation & Sybil-Safe Playbooks</p>
+      </div>
+    </div>
+    <div class="mode-switch">
+      <button id="btnBoardView" class="mode-btn active" type="button">Pre-Token Radar (180)</button>
+      <button id="btnCompsView" class="mode-btn" type="button">Live Comps Calibration (28)</button>
+    </div>
+  </header>
+
+  <section id="summaryStrip" class="summary-strip"></section>
+
+  <section id="controlsBar" class="controls-bar">
+    <div class="ctrl-item wide">
+      <label for="qSearch">Search protocol, slug, or chain</label>
+      <input id="qSearch" type="search" placeholder="Filter e.g. Polymarket, Hyperliquid, Base, Solana, Lending..." />
+    </div>
+    <div class="ctrl-item">
+      <label for="tierFilter">Radar Tier</label>
+      <select id="tierFilter">
+        <option value="ALL">All Ranked (Watchlist + Early)</option>
+        <option value="WATCHLIST">Watchlist Floor ($50M+ TVL)</option>
+        <option value="EARLY">Early Discovery ($5M-$50M TVL)</option>
+      </select>
+    </div>
+    <div class="ctrl-item">
+      <label for="catFilter">DeFi Sector</label>
+      <select id="catFilter"></select>
+    </div>
+    <div class="ctrl-item">
+      <label for="chainFilter">Ecosystem Chain</label>
+      <select id="chainFilter"></select>
+    </div>
+    <div class="ctrl-item">
+      <label for="multScale">Sandbox Multiple Scale (<span id="multLabel">1.00x</span>)</label>
+      <input id="multScale" type="range" min="0.5" max="1.8" step="0.05" value="1.0" />
+    </div>
+    <button id="resetRadarBtn" class="reset-btn" type="button">Reset</button>
+  </section>
+
+  <main class="radar-main">
+    <section id="boardSection" class="board-grid">
+      <div class="table-card">
+        <div id="tableCount" class="table-caption"></div>
+        <div class="scroll-wrap">
+          <table class="radar-table" id="radarTable"></table>
+        </div>
+      </div>
+      <aside class="detail-drawer" id="detailDrawer"></aside>
+    </section>
+
+    <section id="compsSection" class="comps-panel hidden">
+      <div class="comps-intro">
+        <h2>Empirical Live-Token Sector Multiples (Derived from Sealed Snapshot)</h2>
+        <p>Instead of applying one arbitrary 0.25x multiple to every protocol, Meridian calibrates each DeFi category against the median MCap/TVL ratio of live-token peers in the same snapshot, shrunk toward 0.34x for small-sample sectors and tapered above $1.5B TVL.</p>
+      </div>
+      <div id="sectorPills" class="sector-pills"></div>
+      <div class="scroll-wrap">
+        <table class="radar-table" id="compsTable"></table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
